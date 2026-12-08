@@ -16,5 +16,7 @@ build/
 *.log
 logs/
 
-# Submission Archives
+# Submission Archives & Temp
 *.zip
+*.bak
+tmp/
