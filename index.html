@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchemeSathi — Voice-First Indian Govt Scheme Discovery</title>
+  <meta name="description" content="Voice-first bilingual (English + Hindi) web app helping Indian citizens discover eligible government schemes, track documents, and calculate benefits." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Fonts: Plus Jakarta Sans + Noto Sans Devanagari for crisp English & Hindi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- CDN Libraries (No build step required) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="SchemeSathi Home">
+        <img src="assets/logo.svg" alt="SchemeSathi Logo" />
+        <div class="brand-text">
+          <strong data-i18n="brandName">SchemeSathi</strong>
+          <span data-i18n="brandTag">Voice-First Citizen Assistant</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#how-it-works" data-i18n="navHow">How It Works</a></li>
+          <li><a href="#wizard-section" data-i18n="navWizard">Check Eligibility</a></li>
+          <li><a href="#results-section" data-i18n="navResults">My Schemes</a></li>
+          <li><a href="#impact-section" data-i18n="navImpact">Impact Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="btn-icon" type="button" aria-label="Toggle Language">
+          🌐 <span data-i18n="langToggle">हिंदी</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" type="button" aria-label="Toggle Dark or Light Mode">
+          <span id="themeIcon">🌙</span> <span id="themeLabel" data-i18n="themeDark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="glass-card hero-card">
+          <div class="hero-badge" data-i18n="heroBadge">
+            28+ Central Govt Schemes • Voice-First • 100% Free
+          </div>
+          <h1 data-i18n="heroTitle">
+            Discover Every Government Scheme You Deserve — In Your Own Voice.
+          </h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Answer 7 simple questions by speaking or tapping in English or Hindi. SchemeSathi instantly matches your eligibility, builds your document checklist, and unlocks your total benefit value.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#wizard-section" class="btn btn-primary" data-i18n="heroCtaPrimary">
+              Start Eligibility Check
+            </a>
+            <button id="heroVoiceStartBtn" type="button" class="btn btn-saffron">
+              🎙️ <span data-i18n="heroCtaVoice">Speak in Hindi / English</span>
+            </button>
+          </div>
+          <div class="hero-demos">
+            <span data-i18n="heroDemoLabel">Quick Demo Profiles:</span>
+            <button type="button" class="btn btn-outline btn-sm demo-profile-btn" data-demo="farmer" data-i18n="demoFarmer">Rural Farmer</button>
+            <button type="button" class="btn btn-outline btn-sm demo-profile-btn" data-demo="student" data-i18n="demoStudent">SC/OBC Student</button>
+            <button type="button" class="btn btn-outline btn-sm demo-profile-btn" data-demo="woman" data-i18n="demoWoman">Woman Entrepreneur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="howTitle">How SchemeSathi Works</h2>
+          <p data-i18n="howSubtitle">From voice input to verified documents in under 60 seconds</p>
+        </div>
+        <div class="steps-grid">
+          <article class="glass-card step-card">
+            <div class="step-icon" aria-hidden="true">🎙️</div>
+            <h3 data-i18n="howStep1Title">1. Speak or Tap</h3>
+            <p data-i18n="howStep1Desc">Answer 7 quick questions in English or Hindi using your voice or simple taps.</p>
+          </article>
+          <article class="glass-card step-card">
+            <div class="step-icon" aria-hidden="true">⚡</div>
+            <h3 data-i18n="howStep2Title">2. Smart Matching</h3>
+            <p data-i18n="howStep2Desc">Our rule-based engine checks 28+ central schemes against your exact profile.</p>
+          </article>
+          <article class="glass-card step-card">
+            <div class="step-icon" aria-hidden="true">📋</div>
+            <h3 data-i18n="howStep3Title">3. Docs & Action</h3>
+            <p data-i18n="howStep3Desc">Track required documents, ask AI Sahayak in simple words, and export your card.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Eligibility Wizard -->
+    <section id="wizard-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="wizardTitle">Smart Eligibility Wizard</h2>
+          <p data-i18n="wizardSubtitle">Tell us a little about yourself. Your data stays 100% private in your browser.</p>
+        </div>
+
+        <div class="glass-card wizard-wrapper" aria-live="polite">
+          <div class="wizard-top">
+            <span id="wizardStepBadge" class="step-badge">Step 1 of 7</span>
+            <button id="wizardResetBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="btnReset">Start Over</button>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="wizardProgressBar">
+            <div class="progress-fill" id="wizardProgressFill" style="width: 14%"></div>
+          </div>
+
+          <!-- Voice Assistant Bar -->
+          <div class="voice-bar">
+            <div class="voice-bar-left">
+              <button id="wizardMicBtn" type="button" class="mic-btn" aria-label="Voice Input Microphone">🎙️</button>
+              <div class="voice-transcript" id="voiceStatusText" data-i18n="voicePromptHint">
+                Tap the mic and say your answer naturally, e.g. "I am a 32 year old farmer"
+              </div>
+            </div>
+            <button id="wizardSpeakBtn" type="button" class="btn btn-outline btn-sm">
+              🔊 <span data-i18n="voiceReadAloud">Read Question</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Question Mount -->
+          <div id="wizardStepContainer"></div>
+
+          <div class="wizard-nav">
+            <button id="wizardBackBtn" type="button" class="btn btn-outline" data-i18n="btnBack">Back</button>
+            <button id="wizardNextBtn" type="button" class="btn btn-primary" data-i18n="btnNext">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matched Schemes Results -->
+    <section id="results-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="resultsTitle">Your Matched Government Schemes</h2>
+        </div>
+
+        <div id="resultsToolbar" class="results-toolbar" style="display: none;">
+          <div id="categoryFilters" class="filter-pills" role="tablist" aria-label="Filter schemes by category"></div>
+          <button id="openExportBtn" type="button" class="btn btn-saffron">
+            🪪 <span data-i18n="btnExportCard">Share / Export Card</span>
+          </button>
+        </div>
+
+        <div id="resultsContainer" aria-live="polite">
+          <div class="glass-card state-box">
+            <div class="state-emoji" aria-hidden="true">🧭</div>
+            <h3 data-i18n="resultsEmptyTitle">Complete the 7-Step Wizard First</h3>
+            <p data-i18n="resultsEmptyDesc">Answer the quick questions above or pick a Demo Profile to see your personalized schemes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Dashboard -->
+    <section id="impact-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="impactTitle">Your Benefit Impact Dashboard</h2>
+          <p data-i18n="impactSubtitle">Visual breakdown of financial & welfare value unlocked for your household</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <div class="kpi-label" data-i18n="kpiAnnualBenefit">Estimated Annual / Cover Value</div>
+            <div class="kpi-value" id="kpiAnnualValue">₹0</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-label" data-i18n="kpiSchemesCount">Eligible Schemes Found</div>
+            <div class="kpi-value" id="kpiSchemesCount">0</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-label" data-i18n="kpiDocsReadiness">Document Readiness</div>
+            <div class="kpi-value" id="kpiDocsReadiness">0%</div>
+          </div>
+          <div class="glass-card kpi-card">
+            <div class="kpi-label" data-i18n="kpiFiveYear">5-Year Cumulative Value</div>
+            <div class="kpi-value" id="kpiFiveYearValue">₹0</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="glass-card chart-card">
+            <h3 data-i18n="chartCategoryTitle">Benefit Value by Category (₹)</h3>
+            <div class="chart-container">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card chart-card">
+            <h3 data-i18n="chartTopSchemesTitle">Top Matched Schemes by Value (₹)</h3>
+            <div class="chart-container">
+              <canvas id="topSchemesChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footerText">Built for WebNova 2026 • Empowering every Indian citizen with accessible scheme discovery.</p>
+    </div>
+  </footer>
+
+  <!-- Document Checklist Modal -->
+  <div id="checklistModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checklistModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="checklistModalTitle" data-i18n="modalChecklistTitle">Document Checklist</h3>
+        <button type="button" class="modal-close" data-close-modal="checklistModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="checklistBody"></div>
+    </div>
+  </div>
+
+  <!-- Shareable Result Card Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="exportModalTitle" data-i18n="modalExportTitle">Your Shareable SchemeSathi Card</h3>
+        <button type="button" class="modal-close" data-close-modal="exportModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="exportCardCapture" class="export-card-preview"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button id="downloadPngBtn" type="button" class="btn btn-primary" data-i18n="btnDownloadPng">Download Image (PNG)</button>
+        <button id="printPdfBtn" type="button" class="btn btn-outline" data-i18n="btnPrintPdf">Print / Save PDF</button>
+        <button id="copySummaryBtn" type="button" class="btn btn-outline" data-i18n="btnCopySummary">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Chat Assistant -->
+  <button id="chatFabBtn" type="button" class="btn btn-saffron chat-fab" aria-label="Open SchemeSathi AI Sahayak">
+    💬 <span data-i18n="chatTitle">SchemeSathi AI Sahayak</span>
+  </button>
+
+  <aside id="chatDrawer" class="chat-drawer" aria-label="SchemeSathi AI Chat Panel">
+    <div class="chat-header">
+      <div>
+        <strong data-i18n="chatTitle">SchemeSathi AI Sahayak</strong>
+        <div style="font-size:0.78rem; opacity:0.88;" data-i18n="chatSubtitle">Ask anything in simple English or Hindi</div>
+      </div>
+      <button id="closeChatBtn" type="button" class="modal-close" style="color:#fff;" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-api-bar">
+      <details>
+        <summary style="cursor:pointer; font-weight:600;" data-i18n="chatApiToggle">Optional Live LLM API Key</summary>
+        <input id="chatApiKeyInput" type="password" data-i18n-placeholder="chatApiPlaceholder" placeholder="Paste OpenAI or Gemini API key (stays in browser)" />
+        <small style="display:block; margin-top:4px; color:var(--text-muted);" data-i18n="chatApiSaved">Using Live LLM when key is set; smart offline mode active otherwise.</small>
+      </details>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-input-row">
+      <input id="chatInput" type="text" data-i18n-placeholder="chatPlaceholder" placeholder="Ask about eligibility, documents, or how to apply..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm" data-i18n="chatSend">Send</button>
+    </form>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- App Modules -->
+  <script src="data/schemes-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

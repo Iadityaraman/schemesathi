@@ -1,0 +1,20 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Dependencies & Build
+node_modules/
+dist/
+build/
+
+# Env & Logs
+.env
+.env.local
+*.log
+logs/
+
+# Submission Archives
+*.zip
