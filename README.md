@@ -53,3 +53,7 @@ schemesathi/
 - ![Hero & Quick Demo Profiles](assets/screenshots/hero-placeholder.png) *(Placeholder: Hero & Quick Demo Profiles)*
 - ![Bilingual Eligibility Wizard](assets/screenshots/wizard-placeholder.png) *(Placeholder: 7-Step Voice-First Wizard)*
 - ![Impact Dashboard](assets/screenshots/dashboard-placeholder.png) *(Placeholder: Chart.js Impact Dashboard)*
+
+## Live Demo & License
+- **Live Demo (GitHub Pages)**: https://iadityaraman.github.io/schemesathi/
+- **License**: [MIT License](LICENSE)
